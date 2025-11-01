@@ -1,5 +1,5 @@
 {
-  description = "Rust dev environment with overlay";
+  description = "Ida developement environment";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -12,10 +12,16 @@
       let
         overlays = [ (import rust-overlay) ];
         pkgs = import nixpkgs { inherit system overlays; };
+        pythonSdkEnv = pkgs.python3.withPackages (ps: with ps; [ aiohttp ]);
       in {
         devShells.default = pkgs.mkShell {
-          buildInputs =
-            [ pkgs.rust-bin.stable.latest.default pkgs.protobuf pkgs.redli ];
+          buildInputs = [
+            pkgs.rust-bin.stable.latest.default
+            pkgs.protobuf
+            pkgs.redli
+            pythonSdkEnv
+            pkgs.python3Packages.pip
+          ];
         };
       });
 }

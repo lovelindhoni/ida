@@ -26,6 +26,9 @@ struct FindMatcherPayload {
     pub object_id: String,
 }
 
+// in redis registrar_nodes = LIST OF { address: string, capacity: int }
+// in redis matcher_nodes = LIST OF { address: string, capacity: int }
+
 async fn find_registrar(
     State(director_state): State<DirectorState>,
     Json(payload): Json<FindRegistrarPayload>,
